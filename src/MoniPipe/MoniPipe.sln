@@ -1,0 +1,16 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MoniPipe", "MoniPipe\MoniPipe.csproj", "{A01DAC7E-E5D8-485D-8C34-EA5AFC90FD9A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A01DAC7E-E5D8-485D-8C34-EA5AFC90FD9A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A01DAC7E-E5D8-485D-8C34-EA5AFC90FD9A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A01DAC7E-E5D8-485D-8C34-EA5AFC90FD9A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A01DAC7E-E5D8-485D-8C34-EA5AFC90FD9A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

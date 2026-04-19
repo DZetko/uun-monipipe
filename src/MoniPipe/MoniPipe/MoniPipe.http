@@ -1,0 +1,6 @@
+@MoniPipe_HostAddress = http://localhost:5216
+
+GET {{MoniPipe_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
