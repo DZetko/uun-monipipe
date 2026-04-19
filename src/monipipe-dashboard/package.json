@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "test": "vitest",
     "test:ci": "vitest run --coverage",
+    "ci": "bun run lint && tsc -b --noEmit && bun run test:ci && bun run build",
     "codegen": "openapi-typescript http://localhost:8080/swagger/v1/swagger.json -o src/shared/types/api.generated.ts",
     "codegen:snapshot": "openapi-typescript ./openapi.snapshot.json -o src/shared/types/api.generated.ts"
   },
