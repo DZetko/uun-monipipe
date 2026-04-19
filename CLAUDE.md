@@ -1,0 +1,1 @@
+focus on the general spec at SPEC.md, the FE and BE specific specs in FE.md and BE.md and then at best practices for coding in ~/Dev/personal/swe-toolkit/be_rules.md and ~/Dev/personal/swe-toolkit/fe_rules.md
