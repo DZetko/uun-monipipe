@@ -1,10 +1,10 @@
+import { DashboardSummary } from '@/widgets/dashboard-summary';
+
 export function DashboardPage() {
   return (
-    <div className="space-y-2">
+    <div className="space-y-6">
       <h1 className="text-2xl font-semibold">Dashboard</h1>
-      <p className="text-sm text-muted-foreground">
-        Summary widgets land in Phase 6 once entities expose their queries.
-      </p>
+      <DashboardSummary />
     </div>
   );
 }
