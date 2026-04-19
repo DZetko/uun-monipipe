@@ -29,9 +29,37 @@ public static class ApplicationServiceCollectionExtensions
             .AsImplementedInterfaces()
             .WithScopedLifetime());
 
-        services.Decorate(typeof(ICommandHandler<,>), typeof(ValidatingCommandHandler<,>));
+        DecorateCommandHandlers(services);
 
         return services;
+    }
+
+    private static void DecorateCommandHandlers(IServiceCollection services)
+    {
+        var descriptors = services
+            .Where(d => d.ServiceType.IsGenericType &&
+                        d.ServiceType.GetGenericTypeDefinition() == typeof(ICommandHandler<,>))
+            .ToList();
+
+        foreach (var descriptor in descriptors)
+        {
+            var args = descriptor.ServiceType.GetGenericArguments();
+            var decoratorType = typeof(ValidatingCommandHandler<,>).MakeGenericType(args);
+            var validatorType = typeof(FluentValidation.IValidator<>).MakeGenericType(args[0]);
+            var innerType = descriptor.ServiceType;
+
+            var implementationType = descriptor.ImplementationType!;
+            services.Remove(descriptor);
+            services.Add(new ServiceDescriptor(
+                descriptor.ServiceType,
+                sp =>
+                {
+                    var inner = ActivatorUtilities.CreateInstance(sp, implementationType);
+                    var validator = sp.GetService(validatorType);
+                    return Activator.CreateInstance(decoratorType, inner, validator)!;
+                },
+                descriptor.Lifetime));
+        }
     }
 
     private static void RegisterHandlers(IServiceCollection services, Assembly assembly, Type openGeneric)
