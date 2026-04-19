@@ -1,14 +1,13 @@
 namespace MoniPipe.Domain.Common;
 
 /// <summary>
-/// Classification of a domain or application error so callers can decide how to surface it.
+/// Classification of a domain or application error, used to map failures to HTTP status codes.
 /// </summary>
 public enum ErrorType
 {
-    Failure,
     Validation,
     NotFound,
     Conflict,
-    Unauthorized,
+    DomainRule,
     Forbidden,
 }
