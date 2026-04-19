@@ -16,3 +16,10 @@ obj/
 
 # Environment
 *.env.local
+
+# Node (should only live inside src/monipipe-dashboard/)
+node_modules/
+dist/
+bun.lock
+package-lock.json
+yarn.lock
