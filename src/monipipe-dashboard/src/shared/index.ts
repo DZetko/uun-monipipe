@@ -8,4 +8,5 @@ export * from './lib/cn';
 export * from './lib/date';
 export * from './lib/formatters';
 export * from './types/shared';
+export * from './types/dto';
 export * from './ui';
