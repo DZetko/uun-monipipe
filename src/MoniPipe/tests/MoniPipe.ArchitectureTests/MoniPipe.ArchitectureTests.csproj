@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+    <PackageReference Include="FluentAssertions" />
+    <PackageReference Include="NetArchTest.Rules" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\MoniPipe.Domain\MoniPipe.Domain.csproj" />
+    <ProjectReference Include="..\..\MoniPipe.Application\MoniPipe.Application.csproj" />
+    <ProjectReference Include="..\..\MoniPipe.Infrastructure\MoniPipe.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\MoniPipe.Api\MoniPipe.Api.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -5,8 +5,8 @@
 - **.NET 10** Web API (C# 14, `Nullable` enabled)
 - **MongoDB** as the primary data store (driver: `MongoDB.Driver`)
 - **Keycloak** for authentication (OIDC / JWT bearer)
-- **MediatR** for CQRS command/query dispatch
 - **FluentValidation** for request and command validation
+- **Scrutor** for decorator registration on command handlers
 - **Cronos** for parsing cron expressions used by the scheduler
 - **Microsoft.AspNetCore.OpenApi** (already referenced) + **Scalar.AspNetCore** for a Swagger-like UI
 - **xUnit + FluentAssertions + NSubstitute** for tests
@@ -199,7 +199,9 @@ Domain rule violations are expected business outcomes, not control-flow emergenc
 
 ## 4. Application layer (`MoniPipe.Application`)
 
-### CQRS via MediatR
+### CQRS via plain handlers
+
+Each command and query has its own handler interface — `ICommandHandler<TCommand, TResult>` and `IQueryHandler<TQuery, TResult>` — defined in `Application/Abstractions/`. Controllers inject the concrete handler directly; there is no mediator pipeline. Cross-cutting concerns (validation, logging) are added via decorators registered with Scrutor's `.Decorate<>()`.
 
 **Commands** (state-changing):
 
@@ -222,7 +224,7 @@ Domain rule violations are expected business outcomes, not control-flow emergenc
 - `GetAlertsQuery(pipelineId?, severity?, offset, limit)` / `GetAlertByIdQuery`
 - `GetDashboardSummaryQuery`
 
-Each handler is a separate class (`CreateDatasetCommandHandler : IRequestHandler<...>`). XML-documented.
+Each handler is a separate class (`CreateDatasetCommandHandler : ICommandHandler<CreateDatasetCommand, DatasetId>`). XML-documented.
 
 ### DTOs
 
@@ -230,7 +232,7 @@ Each handler is a separate class (`CreateDatasetCommandHandler : IRequestHandler
 
 ### Validators (FluentValidation)
 
-One validator per command, registered via assembly scan. Validation runs inside a MediatR `IPipelineBehavior<,>` so handlers stay clean.
+One validator per command, registered via assembly scan. Validation runs inside a `ValidatingCommandHandler<TCommand, TResult>` decorator (registered via Scrutor's `.Decorate<>()`) so handlers stay clean. API request DTOs also carry DataAnnotations attributes (`[Required]`, `[StringLength]`, `[RegularExpression]`) for simple constraints that ASP.NET's model binder enforces automatically — these surface in OpenAPI.
 
 ### Application-level abstractions (implemented in Infrastructure)
 
