@@ -43,7 +43,8 @@ export const qk = {
   },
   alertRules: {
     all: ['alertRules'] as const,
-    list: (params: { pipelineId?: string } = {}) => ['alertRules', 'list', params] as const,
+    list: (params: OffsetLimit & { pipelineId?: string } = {}) =>
+      ['alertRules', 'list', params] as const,
     detail: (id: string) => ['alertRules', 'detail', id] as const,
   },
   dashboard: {

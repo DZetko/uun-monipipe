@@ -11,15 +11,17 @@ export function setTokenProvider(provider: TokenProvider): void {
   tokenProvider = provider;
 }
 
+type QueryValue = string | number | boolean | undefined | null;
+
 interface RequestOptions {
   signal?: AbortSignal;
-  query?: Record<string, string | number | boolean | undefined | null>;
+  query?: Record<string, QueryValue> | object;
 }
 
 function buildUrl(path: string, query?: RequestOptions['query']): string {
   const url = new URL(path.startsWith('/') ? path : `/${path}`, env.apiUrl);
   if (query) {
-    for (const [key, value] of Object.entries(query)) {
+    for (const [key, value] of Object.entries(query as Record<string, QueryValue>)) {
       if (value !== undefined && value !== null) {
         url.searchParams.set(key, String(value));
       }
