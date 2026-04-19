@@ -9,12 +9,15 @@ using MoniPipe.Domain.Runs;
 using MoniPipe.Domain.Users;
 using MoniPipe.Infrastructure.Clock;
 using MoniPipe.Infrastructure.DomainEvents;
+using MoniPipe.Infrastructure.Execution;
+using MoniPipe.Infrastructure.Notifications;
 using MoniPipe.Infrastructure.Persistence;
 using MoniPipe.Infrastructure.Persistence.Alerts;
 using MoniPipe.Infrastructure.Persistence.Datasets;
 using MoniPipe.Infrastructure.Persistence.Pipelines;
 using MoniPipe.Infrastructure.Persistence.Runs;
 using MoniPipe.Infrastructure.Persistence.Users;
+using MoniPipe.Infrastructure.Workers;
 
 namespace MoniPipe.Infrastructure;
 
@@ -43,7 +46,12 @@ public static class InfrastructureServiceCollectionExtensions
         services.AddScoped<IAlertEventRepository, AlertEventRepository>();
         services.AddScoped<IUserRepository, UserRepository>();
 
+        services.AddSingleton<IPipelineExecutionEngine, MockPipelineExecutionEngine>();
+        services.AddSingleton<INotificationService, LoggingNotificationService>();
+
         services.AddHostedService<MongoIndexInitializer>();
+        services.AddHostedService<PipelineExecutionWorker>();
+        services.AddHostedService<SchedulerHostedService>();
 
         return services;
     }
