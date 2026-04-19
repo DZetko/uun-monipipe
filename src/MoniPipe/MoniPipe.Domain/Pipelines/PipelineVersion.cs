@@ -20,4 +20,8 @@ public sealed class PipelineVersion
 
     internal void Activate() => IsActive = true;
     internal void Deactivate() => IsActive = false;
+
+    /// <summary>Rehydrates a PipelineVersion from persistence without invariant checks.</summary>
+    public static PipelineVersion Rehydrate(PipelineVersionNumber number, Schedule schedule, bool isActive, DateTimeOffset createdAt) =>
+        new(number, schedule, isActive, createdAt);
 }

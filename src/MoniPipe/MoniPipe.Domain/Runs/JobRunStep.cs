@@ -43,4 +43,8 @@ public sealed class JobRunStep
         CompletedAt = now;
         ErrorMessage = errorMessage;
     }
+
+    /// <summary>Rehydrates a JobRunStep from persistence without invariant checks.</summary>
+    public static JobRunStep Rehydrate(string name, RunStatus status, DateTimeOffset? startedAt, DateTimeOffset? completedAt, string? errorMessage) =>
+        new(name, status, startedAt, completedAt, errorMessage);
 }
