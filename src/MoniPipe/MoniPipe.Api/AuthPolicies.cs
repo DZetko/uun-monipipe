@@ -1,0 +1,8 @@
+namespace MoniPipe.Api;
+
+public static class AuthPolicies
+{
+    public const string AdminOnly = "AdminOnly";
+    public const string OperatorOrAdmin = "OperatorOrAdmin";
+    public const string AnyAuthenticated = "AnyAuthenticated";
+}

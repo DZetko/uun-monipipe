@@ -10,4 +10,5 @@ public enum ErrorType
     Conflict,
     DomainRule,
     Forbidden,
+    Unexpected,
 }
