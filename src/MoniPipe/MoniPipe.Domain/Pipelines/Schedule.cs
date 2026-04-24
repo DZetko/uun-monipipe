@@ -27,8 +27,11 @@ public sealed class Schedule : IEquatable<Schedule>
 
         try
         {
-            var parsed = CronExpression.Parse(expression.Trim());
-            return new Schedule(expression.Trim(), parsed);
+            var trimmed = expression.Trim();
+            var fieldCount = trimmed.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length;
+            var format = fieldCount == 6 ? CronFormat.IncludeSeconds : CronFormat.Standard;
+            var parsed = CronExpression.Parse(trimmed, format);
+            return new Schedule(trimmed, parsed);
         }
         catch (CronFormatException)
         {

@@ -17,7 +17,7 @@ Follows the [Feature-Sliced Design](https://feature-sliced.design/) architecture
 | `bun run lint` | ESLint across the project (boundaries, React, TypeScript). |
 | `bun run test` | Vitest in watch mode. |
 | `bun run test:ci` | Single-shot run with coverage report. |
-| `bun run codegen` | Regenerate `src/shared/types/api.generated.ts` from the running backend's Swagger at `http://localhost:8080/swagger/v1/swagger.json`. |
+| `bun run codegen` | Regenerate `src/shared/types/api.generated.ts` from the running backend's Swagger at `https://localhost:7075/swagger/v1/swagger.json`. |
 | `bun run codegen:snapshot` | Same, but from a local `openapi.snapshot.json` checked into the repo. |
 | `bun run ci` | Aggregate: lint → typecheck → tests → build. |
 
