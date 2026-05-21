@@ -4,6 +4,7 @@ using MongoDB.Bson.Serialization;
 using MongoDB.Bson.Serialization.Conventions;
 using MongoDB.Bson.Serialization.Serializers;
 using MongoDB.Driver;
+using MongoDB.Driver.Core.Extensions.DiagnosticSources;
 using MoniPipe.Infrastructure.Persistence.Alerts;
 using MoniPipe.Infrastructure.Persistence.Datasets;
 using MoniPipe.Infrastructure.Persistence.Pipelines;
@@ -28,6 +29,8 @@ public sealed class MongoContext
         RegisterConventions();
 
         var settings = MongoClientSettings.FromConnectionString(options.Value.ConnectionString);
+        settings.ClusterConfigurator = cb => cb.Subscribe(new DiagnosticsActivityEventSubscriber(
+            new InstrumentationOptions { CaptureCommandText = true }));
         var client = new MongoClient(settings);
         Database = client.GetDatabase(options.Value.DatabaseName);
     }
