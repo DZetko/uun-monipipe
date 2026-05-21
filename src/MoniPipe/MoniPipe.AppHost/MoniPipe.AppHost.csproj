@@ -1,0 +1,27 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.3.4">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsAspireHost>true</IsAspireHost>
+    <UserSecretsId>61672c03-6191-4851-8396-ef6312642ad5</UserSecretsId>
+    <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);ASPIREHOSTINGPYTHON001;ASPIREHOSTINGNODEJS001;ASPIREPROXYENDPOINTS001</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="13.3.4" />
+    <PackageReference Include="Aspire.Hosting.MongoDB" Version="13.3.4" />
+    <PackageReference Include="Aspire.Hosting.Keycloak" Version="13.3.4-preview.1.26268.8" />
+    <PackageReference Include="CommunityToolkit.Aspire.Hosting.Bun" Version="13.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MoniPipe.Api\MoniPipe.Api.csproj" />
+  </ItemGroup>
+
+</Project>

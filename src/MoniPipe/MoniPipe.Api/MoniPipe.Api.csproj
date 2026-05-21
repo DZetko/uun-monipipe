@@ -10,6 +10,7 @@
   <ItemGroup>
     <ProjectReference Include="..\MoniPipe.Application\MoniPipe.Application.csproj" />
     <ProjectReference Include="..\MoniPipe.Infrastructure\MoniPipe.Infrastructure.csproj" />
+    <ProjectReference Include="..\MoniPipe.ServiceDefaults\MoniPipe.ServiceDefaults.csproj" />
   </ItemGroup>
 
 </Project>

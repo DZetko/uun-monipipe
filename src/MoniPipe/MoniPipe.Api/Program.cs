@@ -15,6 +15,8 @@ using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.AddServiceDefaults();
+
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddInMemoryRunQueue();
@@ -29,6 +31,13 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         builder.Configuration.GetSection("Keycloak").Bind(options);
         options.MapInboundClaims = false;
         options.TokenValidationParameters.RoleClaimType = ClaimTypes.Role;
+        if (builder.Environment.IsDevelopment())
+        {
+            options.BackchannelHttpHandler = new HttpClientHandler
+            {
+                ServerCertificateCustomValidationCallback = HttpClientHandler.DangerousAcceptAnyServerCertificateValidator,
+            };
+        }
         options.Events = new JwtBearerEvents
         {
             OnTokenValidated = ctx =>
